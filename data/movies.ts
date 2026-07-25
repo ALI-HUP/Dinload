@@ -102,4 +102,3 @@ export const moviesData: Movie[] = [
     ],
   },
 ];
-
