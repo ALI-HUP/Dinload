@@ -44,7 +44,8 @@ export const moviesData: Movie[] = [
     id: "arcane",
     title: "آرکین",
     enTitle: "Arcane",
-    description: "در میان تضاد شدید بین شهرهای پیلتور و زون، دو خواهر در دو سوی مخالف جنگی بر سر فناوری‌های جادویی می‌جنگند...",
+    description:
+      "در میان تضاد شدید بین شهرهای پیلتور و زون، دو خواهر در دو سوی مخالف جنگی بر سر فناوری‌های جادویی می‌جنگند...",
     image: "/poster/arcane.jpg",
     backdrop: "/poster/arcane.jpg",
     year: "2024",
@@ -64,7 +65,7 @@ export const moviesData: Movie[] = [
               { number: "1", size: "450MB", url: "#" },
               { number: "2", size: "430MB", url: "#" },
               { number: "3", size: "460MB", url: "#" },
-            ]
+            ],
           },
           {
             quality: "720p",
@@ -72,11 +73,11 @@ export const moviesData: Movie[] = [
             episodes: [
               { number: "1", size: "250MB", url: "#" },
               { number: "2", size: "240MB", url: "#" },
-            ]
-          }
-        ]
+            ],
+          },
+        ],
       },
-    {
+      {
         seasonNumber: "2",
         qualities: [
           {
@@ -86,7 +87,7 @@ export const moviesData: Movie[] = [
               { number: "1", size: "450MB", url: "#" },
               { number: "2", size: "430MB", url: "#" },
               { number: "3", size: "460MB", url: "#" },
-            ]
+            ],
           },
           {
             quality: "720p",
@@ -94,10 +95,10 @@ export const moviesData: Movie[] = [
             episodes: [
               { number: "1", size: "250MB", url: "#" },
               { number: "2", size: "240MB", url: "#" },
-            ]
-          }
-        ]
-      }
-    ]
-  }
+            ],
+          },
+        ],
+      },
+    ],
+  },
 ];
