@@ -1,89 +1,39 @@
 "use client";
 
-import { cloneElement } from "react";
-import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import SiteMap from "@/components/SiteMap";
+import SectionTitle from "@/components/SectionTitle";
+import Tile from "@/components/Tile";
 import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
-import WorkspacePremiumIcon from '@mui/icons-material/WorkspacePremium';
 import BoltIcon from '@mui/icons-material/Bolt';
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
-import SiteMap from "@/components/SiteMap";
+import WorkspacePremiumIcon from '@mui/icons-material/WorkspacePremium';
 
 const plans = [
-  { 
-    id: "1-month", 
-    fa: "اشتراک ۱ ماهه", 
-    price: "۱۰۰,۰۰۰", 
-    icon: <CalendarMonthIcon sx={{ fontSize: 40 }} />, 
-    color: "from-blue-500/20" 
-  },
-  { 
-    id: "3-month", 
-    fa: "اشتراک ۳ ماهه", 
-    price: "۳۰۰,۰۰۰", 
-    icon: <BoltIcon sx={{ fontSize: 40 }} />, 
-    color: "from-purple-500/20" 
-  },
-  { 
-    id: "6-month", 
-    fa: "اشتراک ۶ ماهه", 
-    price: "۵۵۰,۰۰۰", 
-    icon: <AutoAwesomeIcon sx={{ fontSize: 40 }} />, 
-    color: "from-orange-500/20" 
-  },
-  { 
-    id: "1-year", 
-    fa: "اشتراک ۱ ساله", 
-    price: "۱,۰۰۰,۰۰۰", 
-    isBestValue: true,
-    icon: <WorkspacePremiumIcon sx={{ fontSize: 40 }} />, 
-    color: "from-yellow-500/20" 
-  },
+  { id: "1-month", title: "اشتراک ۱ ماهه", price: "۱۰۰,۰۰۰", Icon: CalendarMonthIcon },
+  { id: "3-month", title: "اشتراک ۳ ماهه", price: "۳۰۰,۰۰۰", Icon: BoltIcon },
+  { id: "6-month", title: "اشتراک ۶ ماهه", price: "۵۵۰,۰۰۰", Icon: AutoAwesomeIcon },
+  { id: "1-year", title: "اشتراک ۱ ساله", price: "۱,۰۰۰,۰۰۰", Icon: WorkspacePremiumIcon, best: true },
 ];
 
 export default function SubscriptionPage() {
   return (
-    <main className="min-h-screen flex flex-col items-center bg-bg-primary" dir="rtl">
+    <main className="min-h-screen flex flex-col items-center">
       <Navbar variant="return" />
-
-      <section className="w-full max-w-7xl px-5 md:px-12 lg:px-20 py-10 flex flex-col gap-10 mb-20">
-        <div className="flex flex-col gap-6">
-            <div className="flex items-center gap-3 md:gap-4">
-                <div className="h-8 w-1.5 md:h-12 md:w-2 bg-blue-bold rounded-full shadow-[0_0_15px_rgba(2,132,199,0.5)]" />
-                <h1 className="text-3xl md:text-5xl font-black text-text-primary tracking-tighter uppercase italic leading-none">خرید اشتراک</h1>
-            </div>
-            <div className="flex items-center gap-3 bg-blue-bold/5 border border-blue-bold/20 p-4 rounded-2xl w-fit">
-                <div className="w-2 h-2 rounded-full bg-blue-bold animate-pulse" />
-                <p className="text-sm md:text-base font-bold text-text-primary">تماشای آنلاین نیازی به اشتراک ندارد و <span className="text-blue-bold">رایگان</span> است.</p>
-            </div>
-            <p className="text-text-primary/60 font-bold -mt-2">برای حمایت از ما و دسترسی به لینک‌های دانلود پرسرعت، یکی از پلن‌های زیر را انتخاب کنید:</p>
+      <section className="page-shell">
+        <SectionTitle as="h1">خرید اشتراک</SectionTitle>
+        <div className="flex flex-col gap-4 text-base md:text-lg font-bold leading-8">
+          <p className="rounded-2xl border border-blue-bold/30 bg-blue-bold/10 p-4">تماشای آنلاین نیازی به اشتراک ندارد و <span className="text-blue-bold">رایگان</span> است.</p>
+          <p className="text-text-primary/70">برای حمایت از ما و دسترسی به لینک‌های دانلود پرسرعت، یکی از پلن‌های زیر را انتخاب کنید:</p>
         </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
-          {plans.map((plan) => (
-            <button 
-              key={plan.id}
-              className={`relative overflow-hidden group flex flex-col items-center justify-center gap-3 md:gap-6 aspect-square rounded-4xl md:rounded-[3rem] bg-bg-light backdrop-blur-2xl transition-all duration-300 border-2 ${plan.isBestValue ? 'border-yellow-500/50 shadow-lg' : 'border-blue-bold/20'} hover:border-blue-bold hover:scale-[1.05] active:scale-95`}
-            >
-              <div className={`absolute inset-0 bg-linear-to-br ${plan.color} to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
-              {plan.isBestValue && (
-                <div className="absolute top-3 left-3 md:top-6 md:left-6 bg-yellow-500 text-bg-dark text-[8px] md:text-[10px] font-black px-2 py-0.5 md:px-3 md:py-1 rounded-full uppercase tracking-tighter shadow-lg z-20">بهترین قیمت</div>
-              )}
-              <div className={`relative z-10 p-3 md:p-5 rounded-2xl md:rounded-3xl transition-all duration-300 shadow-xl ${plan.isBestValue ? 'bg-yellow-500/20 text-yellow-500 group-hover:bg-yellow-500' : 'bg-blue-bold/10 text-blue-bold group-hover:bg-blue-bold'} group-hover:text-text-primary`}>
-                {cloneElement(plan.icon as React.ReactElement, { sx: { fontSize: { xs: 28, md: 40 } } } as any)}
-              </div>
-              <div className="relative z-10 flex flex-col items-center gap-0.5">
-                <span className="text-base md:text-xl font-black text-text-primary">{plan.fa}</span>
-                <div className="flex items-baseline gap-1 mt-1">
-                  <span className={`text-xl md:text-3xl font-black ${plan.isBestValue ? 'text-yellow-500' : 'text-blue-bold'}`}>{plan.price}</span>
-                  <span className="text-[10px] md:text-xs font-bold text-text-primary/50">تومان</span>
-                </div>
-              </div>
-            </button>
+        <div className="tile-grid">
+          {plans.map(({ id, title, price, Icon, best }) => (
+            <Tile key={id} title={title} icon={<Icon fontSize="inherit" />} highlight={best} badge={best ? "بهترین قیمت" : undefined}
+              subtitle={<><b className="text-xl md:text-3xl text-text-primary">{price}</b> تومان</>} />
           ))}
         </div>
       </section>
-
       <SiteMap />
       <Footer />
     </main>

@@ -1,219 +1,227 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion, PanInfo } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
+import Link from "next/link";
 import Footer from "@/components/Footer";
 import Button from "@/components/Button";
-import PlayCircleIcon from '@mui/icons-material/PlayCircle';
-import VisibilityIcon from '@mui/icons-material/Visibility';
+import PlayCircleIcon from "@mui/icons-material/PlayCircle";
+import VisibilityIcon from "@mui/icons-material/Visibility";
 import CategorySection from "@/components/CategorySection";
 import Badge from "@/components/Badge";
 import Navbar from "@/components/Navbar";
 import SiteMap from "@/components/SiteMap";
 
-
-const movieData = [
-  { title: "Arcane ", year: "2021", genre: "Animation" },
-  { title: "Blue Eye Samurai", year: "2023", genre: "Action" },
-  { title: "Loki", year: "2021", genre: "Sci-Fi" },
-  { title: "True Detective", year: "2014", genre: "Crime" },
-  { title: "Wonder Woman", year: "2017", genre: "Action" },
+const movies = [
+  {
+    title: "Arcane",
+    year: "2021",
+    genre: "Animation",
+    image: "/poster/arcane.jpg",
+  },
+  {
+    title: "The Further Mis-Adventures of Cliff Booth",
+    year: "2026",
+    genre: "Action",
+    image: "/poster/The Further Mis-Adventures of Cliff Booth.jpeg",
+  },
+  { title: "Loki", year: "2021", genre: "Sci-Fi", image: "/poster/loki.jpg" },
+  {
+    title: "True Detective",
+    year: "2014",
+    genre: "Crime",
+    image: "/poster/true-detective.jpg",
+  },
+  {
+    title: "Wonder Woman",
+    year: "2017",
+    genre: "Action",
+    image: "/poster/wonder-woman.jpg",
+  },
 ];
 
-const images = [
-  "/poster/arcane.jpg",
-  "/poster/blue-eye-samurai.png",
-  "/poster/loki.jpg",
-  "/poster/true-detective.jpg",
-  "/poster/wonder-woman.jpg",
-];
+const categories = ["آخرین فیلم‌ها", "سریال‌های به‌روز", "انیمیشن‌ها", "انیمه"];
+
+const toSlug = (title: string) =>
+  title.toLowerCase().trim().replace(/\s+/g, "-");
 
 export default function Home() {
   const [index, setIndex] = useState(0);
-  const [width, setWidth] = useState(0);
+  const swiped = useRef(false);
+  const active = movies[index];
+
+  const go = (step: number) =>
+    setIndex((prev) => (prev + step + movies.length) % movies.length);
 
   useEffect(() => {
-    const handleResize = () => setWidth(window.innerWidth);
-    handleResize();
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setIndex((prev) => (prev + 1) % images.length);
-    }, 5000);
-    return () => clearInterval(interval);
+    const timer = setTimeout(() => go(1), 5000);
+    return () => clearTimeout(timer);
   }, [index]);
 
-  const handleDragEnd = (_: any, info: PanInfo) => {
-    const swipeThreshold = 40;
-    if (info.offset.x > swipeThreshold) {
-      setIndex((prev) => (prev - 1 + images.length) % images.length);
-    } else if (info.offset.x < -swipeThreshold) {
-      setIndex((prev) => (prev + 1) % images.length);
-    }
-  };
-
   return (
-    <main className="min-h-screen flex flex-col items-center overflow-x-hidden" dir="rtl">
-      <Navbar variant="profile" />
-
-      <div className="relative w-full -mt-22 min-h-[85vh] lg:h-screen flex flex-col lg:flex-row items-center lg:justify-between justify-center px-4 sm:px-8 md:px-12 lg:px-20 xl:px-28 2xl:px-32 overflow-hidden">
-        <div className="absolute inset-0 z-0 pointer-events-none">
-          <img
-            key={`bg-${index}`}
-            src={images[index]}
-            className="w-full h-full object-cover opacity-60 transition-opacity duration-1000"
-            alt="background"
-          />
-          <div className="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-bg-primary via-bg-primary to-transparent" />
-        </div>
-
-        <div className="relative z-20 w-full lg:w-1/2 flex flex-col items-center lg:items-start text-center lg:text-right mt-10 lg:mt-0 space-y-4 md:space-y-6 lg:pl-12">
-          
-          <h1
-            className="font-black tracking-tighter drop-shadow-2xl uppercase leading-none line-clamp-3 overflow-hidden text-balance"
-            style={{ 
-              fontSize: "clamp(2rem, 5vw, 4rem)",
-              maxWidth: "100%",
-              maxHeight: "4.5em" 
-            }}
-          >
-            {movieData[index].title}
-          </h1>
-
-          <div className="flex flex-wrap items-center gap-2 space-x-reverse text-sm font-bold">
-            <Badge variant="blue">
-              {movieData[index].genre}
-            </Badge>
-            
-            <Badge variant="yellow">
-              8.5 ★
-            </Badge>
-            
-            <Badge variant="white">
-              {movieData[index].year}
-            </Badge>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <Button 
-              variant="white" 
-              text="تماشا کنید"
-              icon={<VisibilityIcon sx={{ fontSize: { xs: 18, sm: 20, md: 24 } }} />}
-              onClick={() => console.log("Watch Clicked")} 
-            />
-          </div>
-        </div>
-
-        <div className="relative z-20 w-full lg:w-1/2 h-[40vh] sm:h-[45vh] lg:h-full flex items-center justify-center cursor-grab active:cursor-grabbing select-none">
-          {images.map((img, i) => {
-            let position = i - index;
-            if (position > 2) position -= images.length;
-            if (position < -2) position += images.length;
-
-            const absPos = Math.abs(position);
-            
-            let scale = 1;
-            if (absPos === 0) scale = width < 640 ? 1.1 : width > 1920 ? 1.4 : 1.3;
-            else if (absPos === 1) scale = width < 640 ? 0.9 : 1;
-            else if (absPos === 2) scale = width < 640 ? 0.6 : 0.8;
-            
-            const baseWidth = width < 400 ? 105 : width < 640 ? 140 : width < 1280 ? 150 : width < 1920 ? 170 : 220;
-            const height = baseWidth * 1.5; 
-            const step = baseWidth * (width < 640 ? 0.7 : 0.8); 
-
-            return (
-              <motion.div
-                key={i}
-                drag="x"
-                dragConstraints={{ left: 0, right: 0 }}
-                dragElastic={0.2}
-                onDragEnd={handleDragEnd}
-                animate={{
-                  x: position * step,
-                  scale: scale,
-                  opacity: absPos > 2 ? 0 : 1,
-                  zIndex: 30 - absPos,
-                }}
-                transition={{ type: "spring", stiffness: 260, damping: 25 }}
-                className="absolute"
-                style={{ pointerEvents: absPos > 1 ? "none" : "auto" }}
-              >
-                <div className={`relative group overflow-hidden rounded-xl sm:rounded-2xl md:rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] ${absPos === 0 ? 'ring-1 ring-text-primary/50' : ''}`}>
-                  <img
-                    src={img}
-                    className="object-cover pointer-events-none"
-                    style={{ width: `${baseWidth}px`, height: `${height}px` }}
-                  />
-                  <div className="absolute inset-0 bg-bg-dark/20 transition-opacity group-hover:opacity-10" />
-                  {absPos === 0 && (
-                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                        <PlayCircleIcon 
-                          sx={{ 
-                            fontSize: { xs: 35, sm: 45, md: 55 },
-                            color: 'white',
-                            filter: 'drop-shadow(0px 4px 12px rgba(0,0,0,0.5))'
-                          }} 
-                        />
-                    </div>
-                  )}
-                </div>
-              </motion.div>
-            );
-          })}
-        </div>
+    <main
+      className="min-h-screen flex flex-col items-center overflow-x-hidden"
+      dir="rtl"
+    >
+      <div className="relative z-50 w-full">
+        <Navbar variant="home" />
       </div>
 
-      <div className="w-full relative z-30 flex flex-col items-center -mt-10 gap-10">
-        <CategorySection 
-          title="آخرین فیلم‌ها" 
-          items={[...movieData, ...movieData].map((m, i) => ({
-            ...m,
-            image: images[i % images.length],
-          }))} 
-        />
-
-        <div className="w-full max-w-6xl px-12 opacity-20">
-          <div className="h-0.5 w-full bg-linear-to-r from-transparent via-text-primary to-transparent" />
+      <section className="relative w-full -mt-20 md:-mt-22 lg:min-h-svh flex flex-col-reverse lg:flex-row items-center justify-center gap-6 md:gap-8 lg:gap-6 px-4 sm:px-8 md:px-12 lg:px-20 2xl:px-32 pt-24 md:pt-28 pb-16 md:pb-20 overflow-hidden">
+        <div className="absolute inset-0 pointer-events-none">
+          <img
+            key={active.image}
+            src={active.image}
+            alt=""
+            className="w-full h-full object-cover opacity-60"
+          />
+          <div className="absolute inset-0 bg-linear-to-t from-bg-primary via-bg-primary/45 to-transparent" />
         </div>
 
-        <CategorySection 
-          title="سریال‌های بروز" 
-          items={[...movieData, ...movieData].map((m, i) => ({
-            ...m,
-            image: images[i % images.length],
-          }))} 
-        />
+        <div className="relative z-10 w-full lg:w-[45%] flex flex-col items-center lg:items-start text-center lg:text-right gap-4 md:gap-6">
+          <div className="w-full min-h-24 md:min-h-40 flex items-center justify-center lg:justify-start">
+            <h1
+              dir="auto"
+              title={active.title}
+              className={`w-full text-center lg:text-right font-black uppercase tracking-tight leading-tight text-balance line-clamp-3 drop-shadow-2xl ${
+                active.title.length > 22
+                  ? "text-2xl sm:text-4xl md:text-5xl xl:text-6xl"
+                  : "text-4xl sm:text-5xl md:text-6xl xl:text-7xl 2xl:text-8xl"
+              }`}
+            >
+              {active.title}
+            </h1>
+          </div>
 
-        <div className="w-full max-w-6xl px-12 opacity-20">
-          <div className="h-0.5 w-full bg-linear-to-r from-transparent via-text-primary to-transparent" />
+          <div className="flex flex-wrap justify-center lg:justify-start gap-2 md:gap-3">
+            <Badge variant="blue" className="text-sm md:text-base px-3 py-1.5">
+              {active.genre}
+            </Badge>
+            <Badge
+              variant="yellow"
+              className="text-sm md:text-base px-3 py-1.5"
+            >
+              8.5 ★
+            </Badge>
+            <Badge variant="white" className="text-sm md:text-base px-3 py-1.5">
+              {active.year}
+            </Badge>
+          </div>
+
+          <Button
+            variant="white"
+            text="تماشا کنید"
+            icon={<VisibilityIcon />}
+            className="w-full max-w-xs sm:w-auto min-h-12 md:min-h-14 md:text-lg md:px-10"
+            onClick={() => console.log("Watch Clicked")}
+          />
         </div>
 
-        <CategorySection 
-          title="انیمیشن‌ها" 
-          items={[...movieData, ...movieData].map((m, i) => ({
-            ...m,
-            image: images[i % images.length],
-          }))} 
-        />
+        <div className="relative z-10 w-full lg:w-[55%] flex flex-col items-center gap-1 [--card:clamp(10rem,47vw,13.5rem)] sm:[--card:16rem] md:[--card:19rem] lg:[--card:min(20vw,calc((100svh-14rem)/1.5))] 2xl:[--card:min(19vw,26rem)]">
+          <motion.div
+            className="relative w-full h-[calc(var(--card)*1.5+1rem)] touch-pan-y select-none cursor-grab active:cursor-grabbing"
+            onPointerDown={() => (swiped.current = false)}
+            onPanStart={() => (swiped.current = true)}
+            onPanEnd={(_, info) => {
+              if (info.offset.x > 40) go(-1);
+              else if (info.offset.x < -40) go(1);
+            }}
+          >
+            {movies.map((movie, i) => {
+              let position = i - index;
+              if (position > 2) position -= movies.length;
+              if (position < -2) position += movies.length;
+              const distance = Math.abs(position);
+              const isActive = distance === 0;
 
-        <div className="w-full max-w-6xl px-12 opacity-20">
-          <div className="h-0.5 w-full bg-linear-to-r from-transparent via-text-primary to-transparent" />
+              return (
+                <div
+                  key={movie.title}
+                  className="absolute inset-0 flex items-center justify-center pointer-events-none"
+                  style={{ zIndex: 30 - distance }}
+                >
+                  <motion.div
+                    animate={{
+                      x: `${position * 56}%`,
+                      scale: [1, 0.82, 0.66][distance],
+                      opacity: [1, 0.85, 0.45][distance],
+                    }}
+                    initial={false}
+                    transition={{ type: "spring", stiffness: 260, damping: 28 }}
+                    className={`group relative w-(--card) aspect-2/3 overflow-hidden rounded-3xl shadow-[0_10px_24px_rgba(0,0,0,0.35)] lg:shadow-[0_20px_50px_rgba(0,0,0,0.5)] pointer-events-auto ${isActive ? "ring-2 ring-text-primary/50" : ""}`}
+                  >
+                    <img
+                      src={movie.image}
+                      alt={movie.title}
+                      draggable={false}
+                      className={`w-full h-full object-cover transition-transform duration-700 ${isActive ? "group-hover:scale-105" : ""}`}
+                    />
+
+                    {isActive ? (
+                      <Link
+                        href={`/movie/${toSlug(movie.title)}`}
+                        aria-label={`تماشای ${movie.title}`}
+                        draggable={false}
+                        onClick={(e) => swiped.current && e.preventDefault()}
+                        className="absolute inset-0 flex items-center justify-center"
+                      >
+                        <PlayCircleIcon
+                          sx={{
+                            fontSize: { xs: 56, md: 72 },
+                            color: "white",
+                            filter: "drop-shadow(0 4px 12px rgba(0,0,0,0.5))",
+                          }}
+                        />
+                      </Link>
+                    ) : (
+                      <button
+                        type="button"
+                        aria-label={`نمایش ${movie.title}`}
+                        onClick={() => !swiped.current && setIndex(i)}
+                        className="absolute inset-0 bg-bg-dark/30"
+                      />
+                    )}
+                  </motion.div>
+                </div>
+              );
+            })}
+          </motion.div>
+
+          <div className="flex items-center" dir="ltr">
+            {movies.map((movie, i) => (
+              <button
+                key={movie.title}
+                type="button"
+                aria-label={`اسلاید ${i + 1}`}
+                aria-current={i === index}
+                onClick={() => setIndex(i)}
+                className="p-2"
+              >
+                <span
+                  className={`block h-2 rounded-full transition-all ${i === index ? "w-7 bg-blue-bold" : "w-2 bg-text-primary/40"}`}
+                />
+              </button>
+            ))}
+          </div>
         </div>
+      </section>
 
-        <CategorySection 
-          title="انیمه" 
-          items={[...movieData, ...movieData].map((m, i) => ({
-            ...m,
-            image: images[i % images.length],
-          }))} 
-        />
+      <div className="w-full relative z-30 flex flex-col items-center -mt-8 gap-4 md:gap-8 pb-8">
+        {categories.map((title, c) => (
+          <div
+            key={title}
+            className="w-full flex flex-col items-center gap-4 md:gap-8"
+          >
+            {c > 0 && (
+              <div className="h-px w-3/4 max-w-6xl bg-linear-to-r from-transparent via-text-primary/25 to-transparent" />
+            )}
+            <CategorySection title={title} items={[...movies, ...movies]} />
+          </div>
+        ))}
       </div>
 
       <SiteMap />
       <Footer />
     </main>
   );
-} 
+}

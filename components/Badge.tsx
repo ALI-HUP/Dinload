@@ -18,8 +18,8 @@ export default function Badge({ variant, children, className = "" }: BadgeProps)
   return (
     <span
       className={`
-        px-2 py-1 rounded-md border 
-        text-xs md:text-sm font-bold uppercase tracking-tight
+        px-2 py-1 rounded-lg border 
+        text-sm font-bold
         flex items-center gap-1
         ${styles[variant]}
         ${className}

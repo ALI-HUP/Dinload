@@ -18,35 +18,35 @@ export default function SiteMap() {
           </div>
           <div className="flex flex-col">
             <p className="text-lg font-black text-blue-bold leading-tight">DINLOAD</p>
-            <p className="text-xs font-bold text-text-secondary leading-tight">
+            <p className="text-sm font-bold text-text-secondary leading-tight">
               مرجع دانلود بروزترین فیلم‌ها و سریال‌ها
             </p>
-            <p className="text-xs font-bold text-text-secondary leading-tight">
+            <p className="text-sm font-bold text-text-secondary leading-tight">
               تمامی حقوق این سایت متعلق به دینلود می‌باشد.
             </p>
           </div>
         </div>
 
         <div className="flex items-center justify-center gap-4">
-          <a href="#" className="p-2.5 rounded-xl bg-text-primary/5 text-text-primary/30 hover:text-blue-bold hover:bg-blue-bold/10 transition-all active:scale-90">
+          <a href="#" className="p-2.5 rounded-xl bg-text-primary/5 text-text-primary/60 hover:text-blue-bold hover:bg-blue-bold/10 transition-all active:scale-90">
             <TelegramIcon sx={{ fontSize: 20 }} />
           </a>
-          <a href="#" className="p-2.5 rounded-xl bg-text-primary/5 text-text-primary/30 hover:text-blue-bold hover:bg-blue-bold/10 transition-all active:scale-90">
+          <a href="#" className="p-2.5 rounded-xl bg-text-primary/5 text-text-primary/60 hover:text-blue-bold hover:bg-blue-bold/10 transition-all active:scale-90">
             <InstagramIcon sx={{ fontSize: 20 }} />
           </a>
-          <a href="#" className="p-2.5 rounded-xl bg-text-primary/5 text-text-primary/30 hover:text-blue-bold hover:bg-blue-bold/10 transition-all active:scale-90">
+          <a href="#" className="p-2.5 rounded-xl bg-text-primary/5 text-text-primary/60 hover:text-blue-bold hover:bg-blue-bold/10 transition-all active:scale-90">
             <EmailIcon sx={{ fontSize: 20 }} />
           </a>
         </div>
 
         <div className="flex items-center justify-center md:justify-end gap-6">
-          <Link href="/faq" className="text-xs hover:underline font-bold text-text-primary/40 hover:text-blue-bold transition-colors whitespace-nowrap">
+          <Link href="/faq" className="text-sm hover:underline font-bold text-text-primary/60 hover:text-blue-bold transition-colors whitespace-nowrap">
             سوالات متداول
           </Link>
-          <Link href="/rules" className="text-xs hover:underline font-bold text-text-primary/40 hover:text-blue-bold transition-colors whitespace-nowrap">
+          <Link href="/rules" className="text-sm hover:underline font-bold text-text-primary/60 hover:text-blue-bold transition-colors whitespace-nowrap">
             قوانین
           </Link>
-          <Link href="/report" className="text-xs hover:underline font-bold text-text-primary/40 hover:text-blue-bold transition-colors whitespace-nowrap">
+          <Link href="/report" className="text-sm hover:underline font-bold text-text-primary/60 hover:text-blue-bold transition-colors whitespace-nowrap">
             گزارش خرابی لینک
           </Link>
         </div>

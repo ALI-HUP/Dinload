@@ -1,6 +1,6 @@
 import Button from "@/components/Button";
-import VisibilityIcon from '@mui/icons-material/Visibility';
 import MovieCard from "./MovieCard";
+import SectionTitle from "./SectionTitle";
 
 interface CategoryProps {
   title: string;
@@ -9,23 +9,17 @@ interface CategoryProps {
 
 export default function CategorySection({ title, items }: CategoryProps) {
   return (
-    <section className="w-full px-4 sm:px-8 md:px-12 lg:px-20 xl:px-28 2xl:px-32 py-8 md:py-12">
-      <div className="flex items-center justify-between mb-6 md:mb-8">
-        <div className="flex items-center gap-3 md:gap-4">
-          <div className="h-6 w-1 md:h-8 md:w-1.5 bg-blue-primary rounded-full shadow-[0_0_15px_rgba(2,132,199,0.5)]" />
-          <h2 className="text-xl sm:text-2xl md:text-3xl font-black uppercase tracking-tighter italic">
-            {title}
-          </h2>
-        </div>
-        <Button
-          variant="white" 
-          text="مشاهده همه" 
-        />
+    <section className="w-full max-w-400 mx-auto px-4 sm:px-8 lg:px-12 py-6 md:py-10">
+      <div className="flex items-center justify-between gap-3 mb-4 md:mb-7">
+        <SectionTitle>{title}</SectionTitle>
+        <Button variant="white" text="مشاهده همه" className="shrink-0" />
       </div>
 
-      <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-2 gap-y-6 sm:gap-x-4 sm:gap-y-8 md:gap-x-6 md:gap-y-10">
+      <div className="flex gap-3 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 scroll-px-4 py-2 [scrollbar-width:none] sm:-mx-8 sm:px-8 sm:scroll-px-8 sm:gap-4 md:mx-0 md:px-0 md:grid md:grid-cols-4 md:gap-x-5 md:gap-y-8 md:overflow-visible lg:grid-cols-5 xl:grid-cols-6">
         {items.map((item, idx) => (
-          <MovieCard key={idx} {...item} />
+          <div key={idx} className="w-[42vw] max-w-52 shrink-0 snap-start sm:w-48 md:w-auto md:max-w-none">
+            <MovieCard {...item} />
+          </div>
         ))}
       </div>
     </section>

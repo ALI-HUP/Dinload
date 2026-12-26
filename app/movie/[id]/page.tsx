@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, cloneElement } from "react";
+import { useState } from "react";
 import { useParams } from "next/navigation";
 import { moviesData } from "@/data/movies";
 import Navbar from "@/components/Navbar";
@@ -11,7 +11,7 @@ import ScheduleIcon from '@mui/icons-material/Schedule';
 import LanguageIcon from '@mui/icons-material/Language';
 import DownloadIcon from '@mui/icons-material/Download';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
-import Button from "@/components/Button";
+import SectionTitle from "@/components/SectionTitle";
 
 export default function MovieDetails() {
   const params = useParams();
@@ -32,13 +32,13 @@ export default function MovieDetails() {
     <main className="min-h-screen bg-bg-primary text-text-primary" dir="rtl">
       <Navbar variant="return" />
 
-      <section className="relative w-full h-[50vh] md:h-[70vh] overflow-hidden">
+      <section className="relative w-full min-h-[70svh] overflow-hidden -mt-20 md:-mt-22">
         <div className="absolute inset-0 z-0">
-          <img src={movie.backdrop} alt="backdrop" className="w-full h-full object-cover opacity-30 blur-sm" />
+          <img src={movie.backdrop} alt="backdrop" className="w-full h-full object-cover opacity-60 blur-sm" />
           <div className="absolute inset-0 bg-linear-to-t from-bg-primary via-transparent to-transparent" />
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-5 md:px-12 h-full flex flex-col justify-end pb-10">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 min-h-[70svh] flex flex-col justify-end pt-28 pb-10">
           <div className="flex flex-col md:flex-row items-center md:items-end gap-8">
             <div className="w-48 md:w-64 aspect-2/3 rounded-4xl overflow-hidden shadow-2xl border-2 border-white/10 shrink-0">
               <img src={movie.image} alt={movie.title} className="w-full h-full object-cover" />
@@ -47,7 +47,7 @@ export default function MovieDetails() {
             <div className="flex flex-col items-center md:items-start gap-4 mb-4">
                <div className="flex items-center gap-3">
                   <div className="h-8 w-1.5 md:h-12 md:w-2 bg-blue-bold rounded-full shadow-[0_0_15px_rgba(2,132,199,0.5)]" />
-                  <h1 className="text-3xl md:text-6xl font-black italic tracking-tighter uppercase leading-none">{movie.enTitle}</h1>
+                  <h1 className="text-3xl md:text-6xl font-black leading-tight">{movie.enTitle}</h1>
                </div>
                
                <div className="flex flex-wrap justify-center md:justify-start gap-3">
@@ -66,22 +66,16 @@ export default function MovieDetails() {
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-5 md:px-12 py-12 flex flex-col gap-12 mb-20">
+      <section className="page-shell">
         <div className="flex flex-col gap-4">
-          <div className="flex items-center gap-3">
-            <div className="h-6 w-1 bg-blue-bold rounded-full" />
-            <h2 className="text-xl font-black italic">خلاصه داستان</h2>
-          </div>
-          <p className="text-lg font-bold text-text-primary/60 leading-8 text-justify max-w-4xl italic">
+          <SectionTitle>خلاصه داستان</SectionTitle>
+          <p className="text-base md:text-lg text-text-primary/80 leading-8 md:leading-9 max-w-3xl">
             {movie.description}
           </p>
         </div>
 
         <div className="flex flex-col gap-6">
-          <div className="flex items-center gap-3">
-            <div className="h-6 w-1 bg-blue-bold rounded-full" />
-            <h2 className="text-xl font-black italic">باکس دانلود {movie.isSeries ? 'سریال' : 'فیلم'}</h2>
-          </div>
+          <SectionTitle>باکس دانلود {movie.isSeries ? 'سریال' : 'فیلم'}</SectionTitle>
 
           {movie.isSeries && movie.seasons?.map((season) => (
             <div key={season.seasonNumber} className="flex flex-col gap-4">
@@ -103,7 +97,7 @@ export default function MovieDetails() {
                       >
                         <div className="flex items-center gap-4">
                           <span className="font-black text-blue-bold text-lg">{q.quality}</span>
-                          <span className="text-[10px] font-bold opacity-40 uppercase tracking-widest">{q.type}</span>
+                          <span className="text-xs font-bold opacity-40 uppercase tracking-widest">{q.type}</span>
                         </div>
                         <KeyboardArrowDownIcon fontSize="small" className={`transition-transform ${openQuality === q.quality ? "rotate-180 text-blue-bold" : "opacity-40"}`} />
                       </button>
@@ -115,8 +109,8 @@ export default function MovieDetails() {
                               key={ep.number} href={ep.url}
                               className="flex flex-col items-center justify-center p-4 bg-bg-light border-2 border-white/5 rounded-2xl hover:border-blue-bold hover:scale-[1.03] transition-all group active:scale-95"
                             >
-                              <span className="font-black text-sm text-text-primary group-hover:text-blue-bold">قسمت {ep.number}</span>
-                              <span className="text-[10px] font-bold opacity-30 group-hover:opacity-100">{ep.size}</span>
+                              <span className="font-black text-base text-text-primary group-hover:text-blue-bold">قسمت {ep.number}</span>
+                              <span className="text-xs font-bold opacity-60 group-hover:opacity-100">{ep.size}</span>
                             </a>
                           ))}
                         </div>
@@ -133,12 +127,12 @@ export default function MovieDetails() {
               <div className="flex items-center gap-4 md:gap-8">
                  <span className="text-xl md:text-2xl font-black text-blue-bold">{link.quality}</span>
                  <div className="flex flex-col">
-                    <span className="text-[10px] font-bold opacity-40 uppercase">Size</span>
+                    <span className="text-xs font-bold opacity-40 uppercase">Size</span>
                     <span className="text-sm md:text-base font-black">{link.size}</span>
                  </div>
               </div>
-              <a href={link.url} target="_blank">
-                <Button variant="blue" text="دانلود" icon={<DownloadIcon />} className="px-8 md:px-12 py-3 md:py-4" />
+              <a href={link.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-2xl bg-blue-bold px-5 md:px-10 font-bold">
+                <DownloadIcon /> دانلود
               </a>
             </div>
           ))}

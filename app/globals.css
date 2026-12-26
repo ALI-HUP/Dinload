@@ -9,10 +9,20 @@
   --color-text-secondary: #94A3B8;  /* slate-400 */
 
   --color-blue-primary: #0284C7;    /* sky-600 */
-  --color-blue-bold: #2B7FFF;       /* sky-500 */
+  --color-blue-bold: #2B7FFF;
+  --font-sans: var(--font-vazir), Tahoma, sans-serif;
 }
 
-body {
-  background-color: #1E293B;      /* slate-800 */
-  color: #F1F5F9;                 /* slate-100 */
+@layer base {
+  body { background-color: var(--color-bg-primary); color: var(--color-text-primary); }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-blue-bold); outline-offset: 2px; }
+}
+
+@layer components {
+  .page-shell { @apply w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-8 md:py-12 pb-20 flex flex-col gap-8 md:gap-12; }
+  .card { @apply bg-bg-light border border-text-primary/10 rounded-3xl; }
+  .tile-grid { @apply grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-6; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-xl border border-text-primary/10 bg-text-primary/5 px-3 py-1.5 text-sm md:text-base font-bold; }
+  .field { @apply w-full rounded-2xl border border-text-primary/10 bg-text-primary/5 py-3.5 pr-4 pl-12 text-base font-bold outline-none focus:border-blue-bold; }
 }
