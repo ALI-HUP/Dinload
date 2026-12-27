@@ -82,7 +82,7 @@ export default function Footer() {
                 setIsMenuOpen(false);
                 setIsSearchOpen(true);
               }}
-              className="flex items-center justify-center p-3 rounded-full  active:scale-120 transition outline-none! [-webkit-tap-highlight-color:transparent]"
+              className="w-full flex items-center justify-center p-3 rounded-full active:scale-120 transition outline-none! [-webkit-tap-highlight-color:transparent]"
             >
               <SearchIcon fontSize="medium" />
             </button>
@@ -90,47 +90,44 @@ export default function Footer() {
 
           <Link
             href="/"
-            className={`outline-none! [-webkit-tap-highlight-color:transparent] flex items-center justify-center p-3 active:scale-120 rounded-full transition duration-200 ${
+            onClick={(e) => {
+              if (window.location.pathname === "/") {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }
+            }}
+            className={`outline-none! [-webkit-tap-highlight-color:transparent] w-1/4 flex items-center justify-center p-3 active:scale-120 rounded-full transition duration-200 ${
               isSearchOpen
                 ? "opacity-0 scale-50 pointer-events-none"
                 : "opacity-100"
             }`}
           >
-            <HomeIcon
-              fontSize="medium"
-              onClick={(e) => {
-                if (window.location.pathname === "/") {
-                  e.preventDefault();
-                  window.scrollTo({ top: 0, behavior: "smooth" });
-                }
-              }}
-            />
+            <HomeIcon fontSize="medium" />
           </Link>
 
-          <div className="p-3 invisible">
+          <div className="w-1/4 flex justify-center p-3 invisible">
             <SearchIcon fontSize="medium" />
           </div>
 
           <Link
             href="/profile"
-            className={`outline-none! [-webkit-tap-highlight-color:transparent] flex items-center justify-center p-3 active:scale-120 rounded-full transition duration-200 ${
+            onClick={(e) => {
+              if (window.location.pathname === "/profile") {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }
+            }}
+            className={`outline-none! [-webkit-tap-highlight-color:transparent] w-1/4 flex items-center justify-center p-3 active:scale-120 rounded-full transition duration-200 ${
               isSearchOpen
                 ? "opacity-0 scale-50 pointer-events-none"
                 : "opacity-100"
             }`}
           >
-            <PersonIcon
-              fontSize="medium"
-              onClick={(e) => {
-                if (window.location.pathname === "/profile") {
-                  e.preventDefault();
-                  window.scrollTo({ top: 0, behavior: "smooth" });
-                }
-              }}
-            />
+            <PersonIcon fontSize="medium" />
           </Link>
 
-          <div className="h-full flex items-center justify-center relative z-50 backdrop-blur-md">
+          <div className="w-1/4 self-stretch flex items-center justify-center relative z-50 pointer-events-none">
+            <span className="absolute inset-y-0 left-1/2 w-12 -translate-x-1/2 backdrop-blur-md" />
             <button
               type="button"
               ref={menuButtonRef}
@@ -143,7 +140,9 @@ export default function Footer() {
                   setIsMenuOpen(true);
                 }
               }}
-              className="w-full h-full flex items-center active:scale-120 justify-center p-3 rounded-full transition outline-none! [-webkit-tap-highlight-color:transparent]"
+              className={`pointer-events-auto relative h-full flex items-center active:scale-120 justify-center p-3 rounded-full transition outline-none! [-webkit-tap-highlight-color:transparent] ${
+                isSearchOpen ? "w-12" : "w-full"
+              }`}
             >
               <div className="relative w-6 h-6 flex items-center justify-center">
                 <span

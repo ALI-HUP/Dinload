@@ -7,27 +7,20 @@ import TelegramIcon from "@mui/icons-material/Telegram";
 import InstagramIcon from "@mui/icons-material/Instagram";
 import EmailIcon from "@mui/icons-material/Email";
 
-export default function SiteMap({ wide = false }: { wide?: boolean }) {
+export default function SiteMap(_props: { wide?: boolean }) {
   return (
-    <section className="mt-auto w-full bg-bg-light/50 py-10 pb-24">
-      <div
-        className={`mx-auto px-4 sm:px-8 lg:px-12 grid grid-cols-1 md:grid-cols-3 items-center gap-10 md:gap-4 ${
-          wide ? "max-w-400" : "max-w-7xl"
-        }`}
-      >
-        <div className="flex items-center justify-center md:justify-start gap-4">
+    <section className="mt-auto w-full bg-bg-light/50 py-10 pb-22">
+      <div className="mx-auto max-w-6xl px-4 sm:px-8 flex flex-col lg:flex-row items-center lg:justify-around gap-8 lg:gap-4">
+        <div className="flex items-center justify-center gap-2">
           <div className="relative overflow-hidden rounded-lg shadow-md shrink-0">
-            <Image src={Logo} alt="logo" className="w-10 h-10 object-cover" />
+            <Image src={Logo} alt="logo" className="w-11 h-11 object-cover" />
           </div>
           <div className="flex flex-col">
             <p className="text-lg font-black text-blue-bold leading-tight">
               DINLOAD
             </p>
             <p className="text-sm font-bold text-text-secondary leading-tight">
-              مرجع دانلود بروزترین فیلم‌ها و سریال‌ها
-            </p>
-            <p className="text-sm font-bold text-text-secondary leading-tight">
-              تمامی حقوق این سایت متعلق به دینلود می‌باشد.
+              مرجع دانلود به‌روزترین فیلم‌ها و سریال‌ها
             </p>
           </div>
         </div>
@@ -53,7 +46,7 @@ export default function SiteMap({ wide = false }: { wide?: boolean }) {
           </a>
         </div>
 
-        <div className="flex items-center justify-center md:justify-end gap-6">
+        <div className="flex items-center justify-center gap-6">
           <Link
             href="/faq"
             className="text-sm hover:underline font-bold text-text-primary/60 hover:text-blue-bold transition-colors whitespace-nowrap"
@@ -73,6 +66,12 @@ export default function SiteMap({ wide = false }: { wide?: boolean }) {
             گزارش خرابی لینک
           </Link>
         </div>
+      </div>
+
+      <div className="mx-auto mt-8 max-w-5xl px-4 sm:px-8">
+        <p className="border-t border-text-primary/20 pt-5 text-center text-xs sm:text-sm text-text-secondary">
+          تمامی حقوق این سایت متعلق به دینلود می‌باشد. ©
+        </p>
       </div>
     </section>
   );
