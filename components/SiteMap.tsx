@@ -16,7 +16,7 @@ export default function SiteMap(_props: { wide?: boolean }) {
             <Image src={Logo} alt="logo" className="w-11 h-11 object-cover" />
           </div>
           <div className="flex flex-col">
-            <p className="text-lg font-black text-blue-bold leading-tight">
+            <p className="text-xl font-black text-blue-bold leading-tight">
               DINLOAD
             </p>
             <p className="text-sm font-bold text-text-secondary leading-tight">

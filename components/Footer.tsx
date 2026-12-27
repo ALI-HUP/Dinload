@@ -7,7 +7,7 @@ import SearchIcon from "@mui/icons-material/Search";
 import PersonIcon from "@mui/icons-material/Person";
 
 const menuLinks = [
-  { href: "/categories", label: "دسته‌بندی" },
+  { href: "/categories", label: "دسته‌بندی‌ها" },
   { href: "/subscription", label: "اشتراک" },
   { href: "/contact", label: "راه ارتباطی" },
 ];
