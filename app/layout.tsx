@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import ServiceWorker from "@/components/ServiceWorker";
 import "./globals.css";
 
 const vazir = localFont({
@@ -11,6 +12,13 @@ const vazir = localFont({
 export const metadata: Metadata = {
   title: "Dinload",
   description: "Movie and series download website",
+  applicationName: "Dinload",
+  appleWebApp: { capable: true, title: "Dinload", statusBarStyle: "default" },
+  icons: { apple: "/icons/apple-icon.png" },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#1E293B",
 };
 
 export default function RootLayout({
@@ -20,7 +28,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="fa" dir="rtl" className={vazir.variable}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <ServiceWorker />
+      </body>
     </html>
   );
 }
