@@ -17,6 +17,20 @@ import SiteMap from "@/components/SiteMap";
 import SectionTitle from "@/components/SectionTitle";
 import Tile from "@/components/Tile";
 
+import { motion, type Variants } from "framer-motion";
+
+const reveal: Variants = {
+  hidden: { opacity: 0, y: -12 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.3,
+      ease: "easeOut",
+    },
+  },
+};
+
 export default function ProfilePage() {
   const [daysLeft] = useState(18);
   const [showPassword, setShowPassword] = useState(false);
@@ -29,7 +43,13 @@ export default function ProfilePage() {
       <Navbar variant="return" />
 
       <section className="page-shell">
-        <div className="card w-full p-5 md:p-10">
+        <motion.div
+          variants={reveal}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.1 }}
+          className="card w-full p-5 md:p-10"
+        >
           <SectionTitle>اطلاعات کاربری</SectionTitle>
 
           <div className="mt-6 md:mt-8 flex flex-col lg:flex-row gap-6 lg:gap-8">
@@ -134,9 +154,15 @@ export default function ProfilePage() {
               </div>
             </div>
           </div>
-        </div>
+        </motion.div>
 
-        <div className="card w-full p-5 md:p-10 flex flex-col lg:flex-row items-center gap-10">
+        <motion.div
+          variants={reveal}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.1 }}
+          className="card w-full p-5 md:p-10 flex flex-col lg:flex-row items-center gap-10"
+        >
           <div className="relative flex items-center justify-center w-36 h-36 md:w-40 md:h-40">
             <svg className="w-full h-full transform -rotate-90">
               <circle
@@ -186,33 +212,65 @@ export default function ProfilePage() {
             icon={<AccountBalanceWalletIcon className="text-lg! md:text-xl!" />}
             className="w-full lg:w-auto min-h-14"
           />
-        </div>
+        </motion.div>
 
-        <div className="tile-grid md:grid-cols-3 lg:grid-cols-3">
-          <Tile
-            title="ذخیره شده‌ها"
-            href="/profile/bookmarks"
-            icon={<VisibilityIcon fontSize="inherit" />}
-          />
-          <Tile
-            title="کامنت‌های من"
-            href="/profile/comments"
-            icon={<EditIcon fontSize="inherit" />}
-          />
-          <Tile
-            title="تیکت‌های من"
-            href="/profile/tickets"
-            icon={<ConfirmationNumberIcon fontSize="inherit" />}
-            className="col-span-2 sm:col-span-1"
-          />
-        </div>
+        <motion.div
+          variants={{
+            hidden: {},
+            visible: {
+              transition: {
+                staggerChildren: 0.12,
+              },
+            },
+          }}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.1 }}
+          className="tile-grid md:grid-cols-3 lg:grid-cols-3"
+        >
+          {[
+            {
+              title: "ذخیره شده‌ها",
+              href: "/profile/bookmarks",
+              icon: <VisibilityIcon fontSize="inherit" />,
+              className: "",
+            },
+            {
+              title: "کامنت‌های من",
+              href: "/profile/comments",
+              icon: <EditIcon fontSize="inherit" />,
+              className: "",
+            },
+            {
+              title: "تیکت‌های من",
+              href: "/profile/tickets",
+              icon: <ConfirmationNumberIcon fontSize="inherit" />,
+              className: "col-span-2 sm:col-span-1",
+            },
+          ].map((item) => (
+            <motion.div
+              key={item.href}
+              variants={reveal}
+              className={item.className}
+            >
+              <Tile title={item.title} href={item.href} icon={item.icon} />
+            </motion.div>
+          ))}
+        </motion.div>
 
-        <Button
-          variant="red"
-          text="خروج از حساب"
-          icon={<LogoutIcon />}
-          onClick={() => console.log("Logout Logic")}
-        />
+        <motion.div
+          variants={reveal}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.1 }}
+        >
+          <Button
+            variant="red"
+            text="خروج از حساب"
+            icon={<LogoutIcon />}
+            onClick={() => console.log("Logout Logic")}
+          />
+        </motion.div>
       </section>
 
       <SiteMap />

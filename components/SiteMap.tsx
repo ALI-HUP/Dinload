@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { motion } from "framer-motion";
 import Logo from "@/public/logo/dinisir-head.jpg";
 import TelegramIcon from "@mui/icons-material/Telegram";
 import InstagramIcon from "@mui/icons-material/Instagram";
@@ -25,26 +26,41 @@ export default function SiteMap(_props: { wide?: boolean }) {
           </div>
         </div>
 
-        <div className="flex items-center justify-center gap-4">
-          <a
-            href="#"
-            className="p-2.5 rounded-xl bg-text-primary/5 text-text-primary/60 hover:text-blue-bold hover:bg-blue-bold/10 transition-all active:scale-90"
-          >
-            <TelegramIcon sx={{ fontSize: 20 }} />
-          </a>
-          <a
-            href="#"
-            className="p-2.5 rounded-xl bg-text-primary/5 text-text-primary/60 hover:text-blue-bold hover:bg-blue-bold/10 transition-all active:scale-90"
-          >
-            <InstagramIcon sx={{ fontSize: 20 }} />
-          </a>
-          <a
-            href="#"
-            className="p-2.5 rounded-xl bg-text-primary/5 text-text-primary/60 hover:text-blue-bold hover:bg-blue-bold/10 transition-all active:scale-90"
-          >
-            <EmailIcon sx={{ fontSize: 20 }} />
-          </a>
-        </div>
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.6 }}
+          variants={{
+            hidden: {},
+            visible: {
+              transition: {
+                staggerChildren: 0.12,
+              },
+            },
+          }}
+          className="flex items-center justify-center gap-4"
+        >
+          {[TelegramIcon, InstagramIcon, EmailIcon].map((Icon, index) => (
+            <motion.a
+              key={index}
+              href="#"
+              variants={{
+                hidden: { opacity: 0, y: -12 },
+                visible: {
+                  opacity: 1,
+                  y: 0,
+                  transition: {
+                    duration: 0.3,
+                    ease: "easeOut",
+                  },
+                },
+              }}
+              className="p-2.5 rounded-xl bg-text-primary/5 text-text-primary/60 hover:text-blue-bold hover:bg-blue-bold/10 transition-all active:scale-90"
+            >
+              <Icon sx={{ fontSize: 20 }} />
+            </motion.a>
+          ))}
+        </motion.div>
 
         <div className="flex items-center justify-center gap-6">
           <Link
