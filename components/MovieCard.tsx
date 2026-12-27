@@ -41,19 +41,16 @@ export default function MovieCard({
         </div>
       </div>
 
-      <div
-        className="mt-2 px-2 text-left flex flex-col lg:flex-row lg:justify-between lg:gap-2"
-        dir="ltr"
-      >
+      <div className="mt-2 px-2" dir="ltr">
         <h3
           title={title}
-          className="text-sm md:text-base font-bold leading-snug line-clamp-3 md:line-clamp-2 lg:min-h-[2lh] text-text-primary group-hover:text-blue-bold transition-colors"
+          className="line-clamp-2 min-h-[2lh] wrap-anywhere text-left text-sm md:text-base font-bold leading-snug text-text-primary group-hover:text-blue-bold transition-colors"
         >
+          <span className="float-right ml-2 text-xs md:text-sm font-normal leading-[inherit] text-text-primary/60">
+            {year}
+          </span>
           {title}
         </h3>
-        <p className="mt-0.5 shrink-0 text-xs md:text-sm text-text-primary/60">
-          {year}
-        </p>
       </div>
     </Link>
   );

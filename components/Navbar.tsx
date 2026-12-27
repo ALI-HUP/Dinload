@@ -42,7 +42,7 @@ export default function Navbar({
         return (
           <button
             onClick={() => console.log("Logout Logic")}
-            className="flex items-center gap-2 px-3 py-1.5 md:px-5 md:py-2.5 rounded-full bg-red-500/10 border border-red-500/30 hover:bg-red-500/30 text-red-500 transition-all active:scale-95"
+            className="flex items-center gap-2 h-10 md:h-12 px-3 md:px-5 rounded-full bg-red-500/10 border border-red-500/30 hover:bg-red-500/30 text-red-500 transition-all active:scale-95"
           >
             <p className="text-sm lg:text-base font-bold whitespace-nowrap ">
               خروج از حساب
@@ -55,7 +55,7 @@ export default function Navbar({
         return (
           <Link
             href="/"
-            className="flex items-center gap-2 px-3 py-1.5 md:px-5 md:py-2.5 rounded-full bg-text-primary/10 border border-text-primary/30 hover:bg-text-primary/30 transition-all active:scale-95"
+            className="flex items-center gap-2 h-10 md:h-12 px-3 md:px-5 rounded-full bg-text-primary/10 border border-text-primary/30 hover:bg-text-primary/30 transition-all active:scale-95"
           >
             <p className="text-sm lg:text-base font-bold whitespace-nowrap">
               بازگشت
@@ -67,7 +67,7 @@ export default function Navbar({
   };
 
   return (
-    <nav className="relative z-50 w-full flex justify-between items-center px-4 py-5 sm:px-8 lg:px-12">
+    <nav className="relative z-50 w-full max-w-400 mx-auto flex justify-between items-center px-4 py-5 sm:px-8 lg:px-12">
       <Link
         href="/"
         className="flex items-center gap-2 group"
@@ -90,7 +90,7 @@ export default function Navbar({
         </p>
       </Link>
 
-      <div className="flex items-center gap-3 md:gap-5 relative">
+      <div className="flex h-10 md:h-12 items-center gap-3 md:gap-5 relative">
         {variant === "home" && (
           <div ref={dropdownRef}>
             <button

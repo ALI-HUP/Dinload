@@ -4,7 +4,13 @@ import SectionTitle from "./SectionTitle";
 
 interface CategoryProps {
   title: string;
-  items: { title: string; image: string; year: string; genre: string; score?: string }[];
+  items: {
+    title: string;
+    image: string;
+    year: string;
+    genre: string;
+    score?: string;
+  }[];
 }
 
 export default function CategorySection({ title, items }: CategoryProps) {
@@ -17,7 +23,10 @@ export default function CategorySection({ title, items }: CategoryProps) {
 
       <div className="flex gap-3 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 scroll-px-4 py-2 [scrollbar-width:none] sm:-mx-8 sm:px-8 sm:scroll-px-8 sm:gap-4 md:mx-0 md:px-0 md:grid md:grid-cols-4 md:gap-x-5 md:gap-y-8 md:overflow-visible lg:grid-cols-5 xl:grid-cols-6">
         {items.map((item, idx) => (
-          <div key={idx} className="w-[42vw] max-w-52 shrink-0 snap-start sm:w-48 md:w-auto md:max-w-none">
+          <div
+            key={idx}
+            className="w-[42vw] max-w-52 shrink-0 snap-start sm:w-48 md:w-auto md:max-w-none"
+          >
             <MovieCard {...item} />
           </div>
         ))}

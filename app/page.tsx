@@ -67,7 +67,7 @@ export default function Home() {
         <Navbar variant="home" />
       </div>
 
-      <section className="relative w-full -mt-20 md:-mt-22 lg:min-h-svh flex flex-col-reverse lg:flex-row items-center justify-center gap-6 md:gap-8 lg:gap-6 px-4 sm:px-8 md:px-12 lg:px-20 2xl:px-32 pt-24 md:pt-28 pb-16 md:pb-20 overflow-hidden">
+      <section className="relative w-full max-w-400 mx-auto -mt-20 md:-mt-22 lg:min-h-[min(100svh,56rem)] flex flex-col-reverse lg:flex-row items-center justify-center gap-6 md:gap-8 lg:gap-6 px-4 sm:px-8 md:px-12 lg:px-22 2xl:px-32 pt-24 md:pt-28 pb-16 md:pb-20 overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <img
             key={active.image}
@@ -220,7 +220,7 @@ export default function Home() {
         ))}
       </div>
 
-      <SiteMap />
+      <SiteMap wide />
       <Footer />
     </main>
   );
