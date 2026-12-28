@@ -20,7 +20,7 @@ export default function MovieCard({
   const movieSlug = title.toLowerCase().trim().replace(/\s+/g, "-");
 
   return (
-    <Link href={`/movie/${movieSlug}`} className="group relative flex flex-col">
+    <Link href={`/series/${movieSlug}`} className="group relative flex flex-col">
       <div className="relative aspect-2/3 w-full overflow-hidden rounded-2xl md:rounded-3xl border border-text-primary/5 shadow-2xl transition-all duration-500 group-hover:scale-[1.03] group-hover:border-blue-bold">
         <img
           src={image}

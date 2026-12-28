@@ -83,7 +83,7 @@ export default function MovieSlider({ movies }: MovieSliderProps) {
 
                 {isActive ? (
                   <Link
-                    href={`/movie/${toSlug(movie.title)}`}
+                    href={`/series/${toSlug(movie.title)}`}
                     aria-label={`تماشای ${movie.title}`}
                     draggable={false}
                     onClick={(e) => swiped.current && e.preventDefault()}

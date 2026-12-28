@@ -18,6 +18,7 @@ import GavelIcon from "@mui/icons-material/Gavel";
 import HistoryEduIcon from "@mui/icons-material/HistoryEdu";
 import StarIcon from "@mui/icons-material/Star";
 import AnimationIcon from "@mui/icons-material/Animation";
+import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 
 const reveal: Variants = {
   hidden: { opacity: 0, y: -12 },
@@ -150,10 +151,16 @@ export default function CategoriesPage() {
               href={`/categories/imdb-top-250-${activeTab}`}
               className="card flex items-center justify-between gap-4 border-2 border-yellow-400/60 p-5 md:p-8"
             >
-              <span className="text-lg md:text-2xl font-black">
-                ۲۵۰ {label} برتر IMDb
-              </span>
-              <StarIcon fontSize="large" className="text-yellow-400" />
+              <div className="flex gap-1  text-xl font-bold items-center justify-center text-yellow-400">
+                <StarIcon
+                  sx={{ fontSize: { xs: 26, md: 32 } }}
+                  className="text-yellow-400"
+                />
+                <span>۲۵۰ {label} برتر IMDB</span>
+              </div>
+              <div>
+                <ArrowBackIcon className="text-yellow-400" />
+              </div>
             </Link>
           </motion.div>
 
