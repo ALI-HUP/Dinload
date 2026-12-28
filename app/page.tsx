@@ -80,20 +80,9 @@ export default function Home() {
           </div>
 
           <div className="flex flex-wrap justify-center lg:justify-start gap-2 md:gap-3">
-            <Badge variant="blue" className="text-sm md:text-base px-3 py-1.5">
-              {active.genre}
-            </Badge>
-
-            <Badge
-              variant="yellow"
-              className="text-sm md:text-base px-3 py-1.5"
-            >
-              8.5 ★
-            </Badge>
-
-            <Badge variant="white" className="text-sm md:text-base px-3 py-1.5">
-              {active.year}
-            </Badge>
+            <Badge variant="blue">{active.genre}</Badge>
+            <Badge variant="yellow">8.5 ★</Badge>
+            <Badge variant="white">{active.year}</Badge>
           </div>
 
           <Button
