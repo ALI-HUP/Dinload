@@ -95,9 +95,13 @@ export default function Navbar({
           <div ref={dropdownRef}>
             <button
               onClick={() => setShowNotifs(!showNotifs)}
-              className="relative flex items-center justify-center w-10 h-10 md:w-12 md:h-12 rounded-full bg-text-primary/10 border border-text-primary/30 hover:bg-text-primary/30 transition-all active:scale-95"
+              className="relative flex items-center gap-2 h-10 md:h-12 px-3 md:px-5 rounded-full bg-text-primary/10 border border-text-primary/30 hover:bg-text-primary/30 transition-all active:scale-95"
             >
-              <NotificationsIcon sx={{ fontSize: { xs: 22, md: 26 } }} />
+              <p className="text-sm lg:text-base font-bold whitespace-nowrap">
+                اعلان‌ها
+              </p>
+
+              <NotificationsIcon sx={{ fontSize: { xs: 18, md: 24 } }} />
 
               {notificationCount > 0 && (
                 <span className="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs font-black rounded-full flex items-center justify-center">
