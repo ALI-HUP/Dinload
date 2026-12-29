@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import PlayCircleIcon from "@mui/icons-material/PlayCircle";
@@ -27,6 +27,15 @@ export default function MovieSlider({
   onChange,
 }: MovieSliderProps) {
   const swiped = useRef(false);
+  const [step, setStep] = useState(56);
+
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const update = () => setStep(desktop.matches ? 44 : 56);
+    update();
+    desktop.addEventListener("change", update);
+    return () => desktop.removeEventListener("change", update);
+  }, []);
 
   const go = (step: number) =>
     onChange((index + step + movies.length) % movies.length);
@@ -37,7 +46,7 @@ export default function MovieSlider({
   }, [index]);
 
   return (
-    <div className="relative z-10 w-full lg:w-[55%] flex flex-col items-center gap-1 [--card:clamp(10rem,47vw,13.5rem)] sm:[--card:16rem] md:[--card:19rem] lg:[--card:min(20vw,calc((100svh-14rem)/1.5))] 2xl:[--card:min(19vw,26rem)]">
+    <div className="relative z-10 w-full lg:w-[55%] flex flex-col items-center gap-1 [--card:clamp(10rem,47vw,13.5rem)] sm:[--card:16rem] md:[--card:19rem] lg:[--card:min(17vw,calc((100svh-14rem)/1.5),18rem)] min-[2561px]:[--card:20rem]">
       <motion.div
         className="relative w-full h-[calc(var(--card)*1.5+1rem)] touch-pan-y select-none cursor-grab active:cursor-grabbing"
         onPointerDown={() => (swiped.current = false)}
@@ -63,7 +72,7 @@ export default function MovieSlider({
             >
               <motion.div
                 animate={{
-                  x: `${position * 56}%`,
+                  x: `${position * 53}%`,
                   scale: [1, 0.82, 0.66][distance],
                   opacity: [1, 0.9, 0.75][distance],
                 }}
