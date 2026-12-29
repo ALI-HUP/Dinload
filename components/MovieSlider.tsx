@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import PlayCircleIcon from "@mui/icons-material/PlayCircle";
@@ -27,15 +27,6 @@ export default function MovieSlider({
   onChange,
 }: MovieSliderProps) {
   const swiped = useRef(false);
-  const [step, setStep] = useState(56);
-
-  useEffect(() => {
-    const desktop = window.matchMedia("(min-width: 1024px)");
-    const update = () => setStep(desktop.matches ? 44 : 56);
-    update();
-    desktop.addEventListener("change", update);
-    return () => desktop.removeEventListener("change", update);
-  }, []);
 
   const go = (step: number) =>
     onChange((index + step + movies.length) % movies.length);
