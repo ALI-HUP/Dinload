@@ -17,10 +17,10 @@ export default function SiteMap(_props: { wide?: boolean }) {
             <Image src={Logo} alt="logo" className="w-11 h-11 object-cover" />
           </div>
           <div className="flex flex-col">
-            <p className="text-xl font-black text-blue-bold leading-tight">
+            <p className="md:text-xl text-lg font-black text-blue-bold leading-tight">
               DINLOAD
             </p>
-            <p className="text-sm font-bold text-text-secondary leading-tight">
+            <p className="md:text-sm text-xs font-bold text-text-secondary leading-tight">
               مرجع دانلود به‌روزترین فیلم‌ها و سریال‌ها
             </p>
           </div>
@@ -55,7 +55,7 @@ export default function SiteMap(_props: { wide?: boolean }) {
                   },
                 },
               }}
-              className="p-2.5 rounded-xl bg-text-primary/5 text-text-primary/60 hover:text-blue-bold hover:bg-blue-bold/10 transition-all active:scale-90"
+              className="w-11 h-11 flex items-center justify-center rounded-xl bg-text-primary/5 text-text-primary/60 hover:text-blue-bold hover:bg-blue-bold/10 transition-all active:scale-90"
             >
               <Icon sx={{ fontSize: 20 }} />
             </motion.a>

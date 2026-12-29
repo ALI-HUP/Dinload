@@ -33,7 +33,11 @@ export default function CategorySection({ title, items }: CategoryProps) {
     <section className="w-full max-w-400 mx-auto px-4 sm:px-8 lg:px-12 py-6 md:py-10">
       <div className="flex items-center justify-between gap-3 mb-4 md:mb-7">
         <SectionTitle>{title}</SectionTitle>
-        <Button variant="white" text="مشاهده همه" className="shrink-0" />
+        <Button
+          variant="white"
+          text="مشاهده همه"
+          className="shrink-0 max-sm:min-h-9! max-sm:rounded-xl! max-sm:px-3.5! max-sm:py-1.5! max-sm:text-xs!"
+        />
       </div>
 
       <motion.div
