@@ -94,7 +94,7 @@ export default function Home() {
           />
         </div>
 
-        <MovieSlider movies={movies} />
+        <MovieSlider movies={movies} index={index} onChange={setIndex} />
       </section>
 
       <div className="w-full relative z-30 flex flex-col items-center -mt-8 gap-4 md:gap-8 pb-8">

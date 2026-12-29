@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import PlayCircleIcon from "@mui/icons-material/PlayCircle";
@@ -14,17 +14,22 @@ interface Movie {
 
 interface MovieSliderProps {
   movies: Movie[];
+  index: number;
+  onChange: (index: number) => void;
 }
 
 const toSlug = (title: string) =>
   title.toLowerCase().trim().replace(/\s+/g, "-");
 
-export default function MovieSlider({ movies }: MovieSliderProps) {
-  const [index, setIndex] = useState(0);
+export default function MovieSlider({
+  movies,
+  index,
+  onChange,
+}: MovieSliderProps) {
   const swiped = useRef(false);
 
   const go = (step: number) =>
-    setIndex((prev) => (prev + step + movies.length) % movies.length);
+    onChange((index + step + movies.length) % movies.length);
 
   useEffect(() => {
     const timer = setTimeout(() => go(1), 5000);
@@ -101,7 +106,7 @@ export default function MovieSlider({ movies }: MovieSliderProps) {
                   <button
                     type="button"
                     aria-label={`نمایش ${movie.title}`}
-                    onClick={() => !swiped.current && setIndex(i)}
+                    onClick={() => !swiped.current && onChange(i)}
                     className="absolute inset-0 bg-bg-dark/20"
                   />
                 )}
@@ -118,7 +123,7 @@ export default function MovieSlider({ movies }: MovieSliderProps) {
             type="button"
             aria-label={`اسلاید ${i + 1}`}
             aria-current={i === index}
-            onClick={() => setIndex(i)}
+            onClick={() => onChange(i)}
             className="p-2"
           >
             <span

@@ -32,12 +32,8 @@ export default function MovieCard({
           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
         />
         <div className="absolute inset-0 flex flex-col bg-linear-to-t from-bg-dark/95 via-bg-dark/30 via-35% to-transparent to-65% transition-opacity duration-300 content-end items-center justify-end gap-1.5 p-2 [@media(hover:hover)]:from-bg-dark/75 [@media(hover:hover)]:via-bg-dark/55 [@media(hover:hover)]:via-30% [@media(hover:hover)]:to-100% [@media(hover:hover)]:flex-col [@media(hover:hover)]:flex-nowrap [@media(hover:hover)]:justify-end [@media(hover:hover)]:gap-2 [@media(hover:hover)]:p-3 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100">
-          <Badge variant="yellow">
-            8.5 ★
-          </Badge>
-          <Badge variant="blue">
-            {genre}
-          </Badge>
+          <Badge variant="yellow">{score} ★</Badge>
+          <Badge variant="blue">{genre}</Badge>
         </div>
       </div>
 
